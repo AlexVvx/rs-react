@@ -1,3 +1,8 @@
+import { SearchBar } from './SearchBar';
+import { WeatherCard } from './WeatherCard';
+import { useWeatherForecast } from './useWeatherForecast';
+import { LoadingSpinner } from './LoadingSpinner';
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +12,14 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
+  const { addCity, weatherForecastLoading, weatherForecast } = useWeatherForecast();
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>weather dashboard</h1>
+      <SearchBar onSubmit={addCity} />
+      <WeatherCard weatherForecast={weatherForecast} />
+      <LoadingSpinner show={weatherForecastLoading} />
     </main>
   );
 }
